@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: rxclarity-whatsapp-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: PHONE_NUMBER_ID
+        sync: false
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: GRAPH_API_VERSION
+        value: v26.0
+      - key: REQUIRE_SIGNATURE
+        value: "true"
+      - key: WEBSITE_URL
+        value: https://rxclarity-430599885357.asia-southeast1.run.app
